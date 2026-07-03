@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Iris Flower Prediction</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #74ebd5, #ACB6E5);
+        }
+
+        .home-page {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+            width: 300px;
+            margin: 100px auto;
+            text-align: center;
+        }
+
+        input[type="number"], input[type="submit"] {
+            width: 90%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="submit"] {
+            background-color: #28a745;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #218838;
+        }
+
+        label {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="home-page">
+    <h2>Iris Prediction</h2>
+
+    <form method="POST" action="/predict">
+        <label>Sepal Length:</label>
+        <input type="number" step="any" name="sepal_length" required>
+
+        <label>Sepal Width:</label>
+        <input type="number" step="any" name="sepal_width" required>
+
+        <label>Petal Length:</label>
+        <input type="number" step="any" name="petal_length" required>
+
+        <label>Petal Width:</label>
+        <input type="number" step="any" name="petal_width" required>
+
+        <input type="submit" value="Predict">
+    </form>
+
+    {% if prediction %}
+        <h3>Predicted Class: {{ prediction }}</h3>
+    {% endif %}
+</div>
+
+</body>
+</html>
